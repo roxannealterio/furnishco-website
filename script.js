@@ -228,7 +228,7 @@
     summary(); show(0);
   });
 
-  /* ---------- forms: send to Netlify, fall back to email if the host can't receive forms ---------- */
+  /* ---------- forms: delivered by FormSubmit to the inbox, with an email fallback ---------- */
   const EMAIL = 'hello@furnishco.com.au';
   document.querySelectorAll('form[data-netlify]').forEach(f => {
     f.addEventListener('submit', async e => {
@@ -239,12 +239,17 @@
       const label = btn ? btn.textContent : '';
       if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
       const data = new FormData(f);
-      if (!data.has('form-name')) data.append('form-name', f.getAttribute('name'));
-      if (typeof window.gtag === 'function') window.gtag('event', f.getAttribute('name') === 'newsletter' ? 'sign_up' : 'generate_lead', { form_name: f.getAttribute('name') });
       let ok = false;
+      if (data.get('bot-field')) { location.href = 'thanks.html'; return; }
+      const payload = {};
+      data.forEach((v, k) => { if (!['form-name', 'bot-field'].includes(k) && String(v).trim()) payload[k] = payload[k] ? payload[k] + ', ' + v : v; });
+      payload._subject = f.getAttribute('name') === 'newsletter' ? 'Newsletter sign up, furnishco.com.au' : 'New package enquiry, furnishco.com.au';
+      payload._template = 'table'; payload._captcha = 'false';
+      if (typeof window.gtag === 'function') window.gtag('event', f.getAttribute('name') === 'newsletter' ? 'sign_up' : 'generate_lead', { form_name: f.getAttribute('name') });
       try {
-        const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() });
-        ok = r.ok && (location.hostname.endsWith('netlify.app') || location.hostname.includes('furnishco'));
+        const r = await fetch('https://formsubmit.co/ajax/' + EMAIL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
+        const j = await r.json().catch(() => ({}));
+        ok = r.ok && String(j.success) === 'true';
       } catch (_) { ok = false; }
       if (!ok) {
         const lines = [];
