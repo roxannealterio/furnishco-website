@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://furnishco.com.au/sitemap.xml
