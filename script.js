@@ -240,6 +240,7 @@
       if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
       const data = new FormData(f);
       if (!data.has('form-name')) data.append('form-name', f.getAttribute('name'));
+      if (typeof window.gtag === 'function') window.gtag('event', f.getAttribute('name') === 'newsletter' ? 'sign_up' : 'generate_lead', { form_name: f.getAttribute('name') });
       let ok = false;
       try {
         const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() });
