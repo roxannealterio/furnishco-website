@@ -279,7 +279,7 @@
       }
       if (isNews && KLAVIYO.company && KLAVIYO.list) {
         tasks.push(toKlaviyo(String(data.get('email') || '').trim()).catch(() => false));
-      } else {
+      } else if (!KLAVIYO.company) {
         tasks.push(fetch('https://formsubmit.co/ajax/' + EMAIL, Object.assign({ method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) }, KA)).catch(() => null));
       }
       if (!navigator.onLine) {
