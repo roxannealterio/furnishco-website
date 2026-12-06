@@ -239,7 +239,7 @@
   const KLAVIYO = { company: 'XzT8r8', list: 'X8HQxD' };
   async function toKlaviyo(email) {
     const r = await fetch('https://a.klaviyo.com/client/subscriptions?company_id=' + KLAVIYO.company, {
-      method: 'POST',
+      method: 'POST', keepalive: true,
       headers: { 'Content-Type': 'application/vnd.api+json', 'revision': '2024-10-15' },
       body: JSON.stringify({ data: { type: 'subscription', attributes: { custom_source: 'furnishco.com.au footer', profile: { data: { type: 'profile', attributes: { email } } } }, relationships: { list: { data: { type: 'list', id: KLAVIYO.list } } } } })
     });
@@ -261,35 +261,36 @@
       payload._subject = f.getAttribute('name') === 'newsletter' ? 'Newsletter sign up, furnishco.com.au' : 'New package enquiry, furnishco.com.au';
       payload._template = 'table'; payload._captcha = 'false';
       if (typeof window.gtag === 'function') window.gtag('event', f.getAttribute('name') === 'newsletter' ? 'sign_up' : 'generate_lead', { form_name: f.getAttribute('name') });
+      /* send everything at once; keepalive lets the requests finish after the page moves on */
+      const KA = { keepalive: true };
+      const tasks = [];
+      const isNews = f.getAttribute('name') === 'newsletter';
       if (f.getAttribute('name') === 'package-builder' && KLAVIYO.company) {
         const pick = n => { const i = f.querySelector('input[name="' + n + '"]:checked'); return i ? ((i.closest('label') && i.closest('label').querySelector('span,b')) ? i.closest('label').querySelector('span,b').textContent.trim() : i.value) : ''; };
         const extras = [...f.querySelectorAll('input[name="extras"]:checked')].map(i => i.closest('label').querySelector('span').textContent.trim()).join(', ');
         const name = String(data.get('name') || '').trim();
         const email = String(data.get('email') || '').trim();
         const props = { property: pick('property'), bedrooms: pick('bedrooms'), package: pick('package'), style: pick('style'), extras: extras, suburb: String(data.get('suburb') || ''), move_in: String(data.get('date') || ''), phone: String(data.get('phone') || ''), message: String(data.get('message') || ''), first_name: name.split(' ')[0] };
-        const tasks = [fetch('https://a.klaviyo.com/client/events?company_id=' + KLAVIYO.company, {
+        tasks.push(fetch('https://a.klaviyo.com/client/events?company_id=' + KLAVIYO.company, Object.assign({
           method: 'POST', headers: { 'Content-Type': 'application/vnd.api+json', 'revision': '2024-10-15' },
           body: JSON.stringify({ data: { type: 'event', attributes: { properties: props, metric: { data: { type: 'metric', attributes: { name: 'Submitted Enquiry' } } }, profile: { data: { type: 'profile', attributes: { email, first_name: name.split(' ')[0], last_name: name.split(' ').slice(1).join(' '), properties: { 'Enquiry package': props.package, 'Enquiry style': props.style, 'Property type': props.property, 'Suburb': props.suburb } } } } } } })
-        }).catch(() => null)];
+        }, KA)).catch(() => null));
         if (data.get('updates') && KLAVIYO.list) tasks.push(toKlaviyo(email).catch(() => null));
-        await Promise.all(tasks);
       }
-      if (f.getAttribute('name') === 'newsletter' && KLAVIYO.company && KLAVIYO.list) {
-        try { ok = await toKlaviyo(String(data.get('email') || '').trim()); } catch (_) { ok = false; }
-        if (ok) { location.href = 'thanks.html?subscribed=1'; return; }
+      if (isNews && KLAVIYO.company && KLAVIYO.list) {
+        tasks.push(toKlaviyo(String(data.get('email') || '').trim()).catch(() => false));
+      } else {
+        tasks.push(fetch('https://formsubmit.co/ajax/' + EMAIL, Object.assign({ method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) }, KA)).catch(() => null));
       }
-      try {
-        const r = await fetch('https://formsubmit.co/ajax/' + EMAIL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
-        const j = await r.json().catch(() => ({}));
-        ok = r.ok && String(j.success) === 'true';
-      } catch (_) { ok = false; }
-      if (!ok) {
+      if (!navigator.onLine) {
         const lines = [];
         data.forEach((v, k) => { if (!['form-name', 'bot-field'].includes(k) && String(v).trim()) lines.push(k.charAt(0).toUpperCase() + k.slice(1) + ': ' + v); });
-        const subject = f.getAttribute('name') === 'newsletter' ? 'Newsletter sign up' : 'New package enquiry';
-        location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+        location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(isNews ? 'Newsletter sign up' : 'New package enquiry') + '&body=' + encodeURIComponent(lines.join('\n'));
+        return;
       }
-      setTimeout(() => { location.href = 'thanks.html'; }, ok ? 0 : 900);
+      /* give the requests a moment to leave, then show the thank you page */
+      await Promise.race([Promise.all(tasks), new Promise(r => setTimeout(r, 900))]);
+      location.href = isNews ? 'thanks.html?subscribed=1' : 'thanks.html';
       if (btn) setTimeout(() => { btn.disabled = false; btn.textContent = label; }, 2000);
     });
   });
