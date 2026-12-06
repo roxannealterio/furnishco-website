@@ -21,7 +21,12 @@
     onScroll();
     clearTimeout(idle);
     idle = setTimeout(() => { if (hdr && !body.classList.contains('menu-open')) hdr.classList.remove('hide'); }, 350);
-    if (totop) totop.classList.toggle('show', scrollY > 700);
+    if (totop) {
+      const nf = document.querySelector('form.news');
+      const r = nf ? nf.getBoundingClientRect() : null;
+      const overNews = r && r.top < innerHeight - 20 && r.bottom > innerHeight - 100;
+      totop.classList.toggle('show', scrollY > 700 && !overNews);
+    }
   }, { passive: true }); onScroll();
   if (totop) totop.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
 
