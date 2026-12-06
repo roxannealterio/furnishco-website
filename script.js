@@ -236,7 +236,7 @@
   /* ---------- forms: delivered by FormSubmit to the inbox, with an email fallback ---------- */
   const EMAIL = 'hello@furnishco.com.au';
   /* Klaviyo newsletter list: fill in the public site ID (6 characters) and the list ID to switch it on */
-  const KLAVIYO = { company: '', list: '' };
+  const KLAVIYO = { company: 'XzT8r8', list: 'X8HQxD' };
   async function toKlaviyo(email) {
     const r = await fetch('https://a.klaviyo.com/client/subscriptions?company_id=' + KLAVIYO.company, {
       method: 'POST',
