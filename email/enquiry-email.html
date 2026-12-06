@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<title>We have your enquiry</title>
+<style>
+  body{margin:0;padding:0;background:#F5F2ED}
+  img{border:0;display:block;max-width:100%;height:auto}
+  a{color:#1D1B19}
+  @media (max-width:620px){
+    .w{width:100%!important}
+    .p{padding-left:24px!important;padding-right:24px!important}
+    .h1{font-size:34px!important;line-height:40px!important}
+    .col{display:block!important;width:100%!important;padding:0 0 18px 0!important}
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#F5F2ED">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">Thank you. Here is a summary of your package and what happens next.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F5F2ED" style="background:#F5F2ED">
+<tr><td align="center" style="padding:28px 12px">
+<table role="presentation" class="w" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;background:#FFFFFF">
+
+  <tr><td align="center" style="padding:34px 40px 28px 40px">
+    <a href="https://furnishco.com.au" target="_blank"><img src="https://furnishco.com.au/email/furnish-co-logo-3x.png" width="190" alt="Furnish Co." style="width:190px;margin:0 auto"></a>
+  </td></tr>
+
+  <tr><td><img src="https://furnishco.com.au/email/enquiry-hero.jpg" width="600" alt="A finished bedroom with a curved bouclé bed" style="width:100%"></td></tr>
+<tr><td class="p" align="center" style="padding:46px 56px 10px 56px">
+<p style="margin:0 0 14px 0;font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#8A6F57">Enquiry received</p>
+<h1 class="h1" style="margin:0;font-family:Garamond,'EB Garamond',Georgia,'Times New Roman',serif;font-weight:400;font-size:38px;line-height:44px;color:#1D1B19">Thank you, {{ person.first_name|default:"there" }}.</h1>
+</td></tr>
+<tr><td class="p" align="center" style="padding:18px 64px 30px 64px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:15px;line-height:26px;color:#665D56">
+We have received your package and we are already looking forward to it. We will be in touch within one business day to book your free 1:1 discovery call.
+</td></tr>
+<tr><td class="p" style="padding:0 56px 10px 56px">
+<p style="margin:0 0 12px 0;font-family:Garamond,'EB Garamond',Georgia,serif;font-size:24px;line-height:30px;color:#1D1B19;text-align:center">Your package</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-bottom:1px solid #E7E2DB">{% if event.package %}<tr><td width="38%" style="padding:11px 0;border-top:1px solid #E7E2DB;font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8A6F57">Package</td><td style="padding:11px 0;border-top:1px solid #E7E2DB;font-family:Garamond,'EB Garamond',Georgia,serif;font-size:18px;color:#1D1B19">{{ event.package }}</td></tr>{% endif %}{% if event.style %}<tr><td width="38%" style="padding:11px 0;border-top:1px solid #E7E2DB;font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8A6F57">Style</td><td style="padding:11px 0;border-top:1px solid #E7E2DB;font-family:Garamond,'EB Garamond',Georgia,serif;font-size:18px;color:#1D1B19">{{ event.style }}</td></tr>{% endif %}{% if event.property %}<tr><td width="38%" style="padding:11px 0;border-top:1px solid #E7E2DB;font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8A6F57">Property</td><td style="padding:11px 0;border-top:1px solid #E7E2DB;font-family:Garamond,'EB Garamond',Georgia,serif;font-size:18px;color:#1D1B19">{{ event.property }}</td></tr>{% endif %}{% if event.bedrooms %}<tr><td width="38%" style="padding:11px 0;border-top:1px solid #E7E2DB;font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8A6F57">Size</td><td style="padding:11px 0;border-top:1px solid #E7E2DB;font-family:Garamond,'EB Garamond',Georgia,serif;font-size:18px;color:#1D1B19">{{ event.bedrooms }}</td></tr>{% endif %}{% if event.suburb %}<tr><td width="38%" style="padding:11px 0;border-top:1px solid #E7E2DB;font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8A6F57">Suburb</td><td style="padding:11px 0;border-top:1px solid #E7E2DB;font-family:Garamond,'EB Garamond',Georgia,serif;font-size:18px;color:#1D1B19">{{ event.suburb }}</td></tr>{% endif %}{% if event.extras %}<tr><td width="38%" style="padding:11px 0;border-top:1px solid #E7E2DB;font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8A6F57">Extras</td><td style="padding:11px 0;border-top:1px solid #E7E2DB;font-family:Garamond,'EB Garamond',Georgia,serif;font-size:18px;color:#1D1B19">{{ event.extras }}</td></tr>{% endif %}</table>
+</td></tr>
+<tr><td class="p" style="padding:34px 56px 6px 56px">
+<p style="margin:0 0 12px 0;font-family:Garamond,'EB Garamond',Georgia,serif;font-size:24px;line-height:30px;color:#1D1B19;text-align:center">What happens next</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:22px;color:#665D56">
+<tr><td width="44" valign="top" style="padding:13px 0;border-top:1px solid #E7E2DB;font-family:Garamond,Georgia,serif;font-size:20px;color:#8A6F57">01</td><td style="padding:13px 0;border-top:1px solid #E7E2DB"><b style="color:#1D1B19;font-weight:600">We review your choices.</b> Roxy looks over your package and property.</td></tr>
+<tr><td valign="top" style="padding:13px 0;border-top:1px solid #E7E2DB;font-family:Garamond,Georgia,serif;font-size:20px;color:#8A6F57">02</td><td style="padding:13px 0;border-top:1px solid #E7E2DB"><b style="color:#1D1B19;font-weight:600">Your discovery call.</b> A relaxed 30 minutes about your timeline, budget and how you will use the space.</td></tr>
+<tr><td valign="top" style="padding:13px 0;border-top:1px solid #E7E2DB;border-bottom:1px solid #E7E2DB;font-family:Garamond,Georgia,serif;font-size:20px;color:#8A6F57">03</td><td style="padding:13px 0;border-top:1px solid #E7E2DB;border-bottom:1px solid #E7E2DB"><b style="color:#1D1B19;font-weight:600">Design and one clear quote.</b> Every room designed around your floor plan, with one itemised quote.</td></tr>
+</table>
+</td></tr>
+<tr><td align="center" style="padding:34px 40px 46px 40px">
+<p style="margin:0 0 18px 0;font-family:'Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:22px;color:#665D56">In the meantime, take a look at our finished interiors.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#1D1B19" style="background:#1D1B19"><a href="https://furnishco.com.au/lookbook.html" target="_blank" style="display:inline-block;padding:17px 34px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#FFFFFF;text-decoration:none">View the lookbook</a></td></tr></table>
+<p style="margin:16px 0 0 0;font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;color:#665D56">Questions? Just reply to this email.</p>
+</td></tr>
+<tr><td class="p" align="center" bgcolor="#1D1B19" style="background:#1D1B19;padding:34px 40px 30px 40px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;line-height:20px;color:#A9A39C">
+    <a href="https://furnishco.com.au" target="_blank"><img src="https://furnishco.com.au/email/furnish-co-logo-cream-3x.png" width="150" alt="Furnish Co." style="width:150px;margin:0 auto 14px auto"></a>
+    <p style="margin:0 0 14px 0">Turnkey interior design and furnishing<br>Brisbane&nbsp;·&nbsp;Gold Coast&nbsp;·&nbsp;Sunshine Coast</p>
+    <p style="margin:0 0 14px 0"><a href="https://furnishco.com.au" style="color:#F3EEE7;text-decoration:none">furnishco.com.au</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="mailto:hello@furnishco.com.au" style="color:#F3EEE7;text-decoration:none">hello@furnishco.com.au</a></p>
+    <p style="margin:0;font-size:11px;color:#8E867E">{{ organization.full_address }}<br>You are receiving this because you sent an enquiry at furnishco.com.au. {% unsubscribe 'Unsubscribe' %}</p>
+  </td></tr>
+
+</table>
+</td></tr>
+</table>
+</body>
+</html>
