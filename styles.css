@@ -12,7 +12,7 @@
 @font-face{font-family:'Jost';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jost-latin-400-normal.woff2) format('woff2')}
 
 :root{
-  --white:#FFFFFF;--paper:#F5F2ED;--line:#E7E2DB;--ink:#1D1B19;--mute:#665D56;--soft:#8E847C;--bronze:#8A6F57;
+  --white:#FFFFFF;--paper:#F5F2ED;--line:#E7E2DB;--ink:#1D1B19;--mute:#665D56;--soft:#756C64;--bronze:#8A6F57;
   --serif:'EB Garamond',Garamond,'Times New Roman',serif;
   --sans:'Jost','Helvetica Neue',Arial,sans-serif;
   --pad:clamp(18px,4.5vw,64px);--max:1240px;
