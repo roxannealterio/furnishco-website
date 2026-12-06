@@ -235,6 +235,16 @@
 
   /* ---------- forms: delivered by FormSubmit to the inbox, with an email fallback ---------- */
   const EMAIL = 'hello@furnishco.com.au';
+  /* Klaviyo newsletter list: fill in the public site ID (6 characters) and the list ID to switch it on */
+  const KLAVIYO = { company: '', list: '' };
+  async function toKlaviyo(email) {
+    const r = await fetch('https://a.klaviyo.com/client/subscriptions?company_id=' + KLAVIYO.company, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/vnd.api+json', 'revision': '2024-10-15' },
+      body: JSON.stringify({ data: { type: 'subscription', attributes: { custom_source: 'furnishco.com.au footer', profile: { data: { type: 'profile', attributes: { email } } } }, relationships: { list: { data: { type: 'list', id: KLAVIYO.list } } } } })
+    });
+    return r.status === 202 || r.ok;
+  }
   document.querySelectorAll('form[data-netlify]').forEach(f => {
     f.addEventListener('submit', async e => {
       if (e.defaultPrevented) return;
@@ -251,6 +261,10 @@
       payload._subject = f.getAttribute('name') === 'newsletter' ? 'Newsletter sign up, furnishco.com.au' : 'New package enquiry, furnishco.com.au';
       payload._template = 'table'; payload._captcha = 'false';
       if (typeof window.gtag === 'function') window.gtag('event', f.getAttribute('name') === 'newsletter' ? 'sign_up' : 'generate_lead', { form_name: f.getAttribute('name') });
+      if (f.getAttribute('name') === 'newsletter' && KLAVIYO.company && KLAVIYO.list) {
+        try { ok = await toKlaviyo(String(data.get('email') || '').trim()); } catch (_) { ok = false; }
+        if (ok) { location.href = 'thanks.html?subscribed=1'; return; }
+      }
       try {
         const r = await fetch('https://formsubmit.co/ajax/' + EMAIL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
         const j = await r.json().catch(() => ({}));
