@@ -261,6 +261,19 @@
       payload._subject = f.getAttribute('name') === 'newsletter' ? 'Newsletter sign up, furnishco.com.au' : 'New package enquiry, furnishco.com.au';
       payload._template = 'table'; payload._captcha = 'false';
       if (typeof window.gtag === 'function') window.gtag('event', f.getAttribute('name') === 'newsletter' ? 'sign_up' : 'generate_lead', { form_name: f.getAttribute('name') });
+      if (f.getAttribute('name') === 'package-builder' && KLAVIYO.company) {
+        const pick = n => { const i = f.querySelector('input[name="' + n + '"]:checked'); return i ? ((i.closest('label') && i.closest('label').querySelector('span,b')) ? i.closest('label').querySelector('span,b').textContent.trim() : i.value) : ''; };
+        const extras = [...f.querySelectorAll('input[name="extras"]:checked')].map(i => i.closest('label').querySelector('span').textContent.trim()).join(', ');
+        const name = String(data.get('name') || '').trim();
+        const email = String(data.get('email') || '').trim();
+        const props = { property: pick('property'), bedrooms: pick('bedrooms'), package: pick('package'), style: pick('style'), extras: extras, suburb: String(data.get('suburb') || ''), move_in: String(data.get('date') || ''), phone: String(data.get('phone') || ''), message: String(data.get('message') || ''), first_name: name.split(' ')[0] };
+        const tasks = [fetch('https://a.klaviyo.com/client/events?company_id=' + KLAVIYO.company, {
+          method: 'POST', headers: { 'Content-Type': 'application/vnd.api+json', 'revision': '2024-10-15' },
+          body: JSON.stringify({ data: { type: 'event', attributes: { properties: props, metric: { data: { type: 'metric', attributes: { name: 'Submitted Enquiry' } } }, profile: { data: { type: 'profile', attributes: { email, first_name: name.split(' ')[0], last_name: name.split(' ').slice(1).join(' '), properties: { 'Enquiry package': props.package, 'Enquiry style': props.style, 'Property type': props.property, 'Suburb': props.suburb } } } } } } })
+        }).catch(() => null)];
+        if (data.get('updates') && KLAVIYO.list) tasks.push(toKlaviyo(email).catch(() => null));
+        await Promise.all(tasks);
+      }
       if (f.getAttribute('name') === 'newsletter' && KLAVIYO.company && KLAVIYO.list) {
         try { ok = await toKlaviyo(String(data.get('email') || '').trim()); } catch (_) { ok = false; }
         if (ok) { location.href = 'thanks.html?subscribed=1'; return; }
