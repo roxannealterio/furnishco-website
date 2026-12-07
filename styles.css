@@ -430,3 +430,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .slide.s3 img{object-position:68% 50%}
 .optin label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:15px;line-height:1.5}.optin input{width:18px;height:18px;margin-top:2px;accent-color:var(--ink);flex:none}
 .slide.s1 img{object-position:34% 50%}.slide.s2 img{object-position:62% 50%}
+
+.slide picture{display:block;width:100%;height:100%}
+@media (max-width:760px) and (orientation:portrait){.slide.s1 img,.slide.s2 img,.slide.s3 img{object-position:50% 50%}}
